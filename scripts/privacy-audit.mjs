@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 const root=process.cwd();
-const allowed=new Set(['.gitignore','LICENSE','README.md','THIRD_PARTY_NOTICES.md','package.json','package-lock.json','src/config.js','src/index.js','src/icons.js','src/style.css','src/viewer.js','scripts/build.mjs','scripts/serve.mjs','scripts/privacy-audit.mjs','tests/config.test.js','dist/regulus-home.js','dist/THREE-LICENSE.txt','examples/dashboard.yaml','examples/preview-data.js','examples/preview.html','examples/overview-demo.png','examples/mobile-demo.png']);
+const allowed=new Set(['.gitignore','LICENSE','README.md','README.zh-CN.md','THIRD_PARTY_NOTICES.md','package.json','package-lock.json','src/config.js','src/index.js','src/icons.js','src/style.css','src/viewer.js','scripts/build.mjs','scripts/serve.mjs','scripts/privacy-audit.mjs','tests/config.test.js','dist/regulus-home.js','dist/THREE-LICENSE.txt','examples/dashboard.yaml','examples/preview-data.js','examples/preview.html','examples/overview-demo.png','examples/mobile-demo.png']);
 let violations=[];
 async function walk(dir=''){for(const ent of await fs.readdir(path.join(root,dir),{withFileTypes:true})){const rel=dir?dir+'/'+ent.name:ent.name;if(dir===''&&['node_modules','.git'].includes(ent.name))continue;if(ent.isDirectory())await walk(rel);else if(!allowed.has(rel))violations.push('Unexpected file: '+rel);}}
 await walk();
