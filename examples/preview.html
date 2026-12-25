@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>REGULUS Home — synthetic UI preview</title><style>
+ html,body{margin:0;background:#10151e;color:#e9f1fa;font:14px system-ui} #notice{background:#f7c873;color:#332713;font-weight:700;text-align:center;padding:8px 10px} #event-log{position:fixed;bottom:8px;right:10px;padding:8px;background:#20334b;border-radius:8px;display:none;z-index:2000}#event-log:not(:empty){display:block}
+ </style></head><body><div id="notice">DEMO ONLY / 虚构的户型、设备与数据 · 未连接真实 Home Assistant</div>
+ <regulus-home></regulus-home><div id="event-log" role="status"></div>
+ <script type="module">
+ import '/dist/regulus-home.js';
+ import {previewConfig,previewHass} from '/examples/preview-data.js';
+ const card=document.querySelector('regulus-home');card.setConfig(previewConfig);card.hass=previewHass;
+ window.demoCard=card;
+ window.demoEvents=[];
+ document.addEventListener('hass-more-info',e=>{window.demoEvents.push(e.detail.entityId);document.getElementById('event-log').textContent='原生详情事件（演示）: '+e.detail.entityId;});
+ </script></body></html>

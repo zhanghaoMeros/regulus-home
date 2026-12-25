@@ -1,0 +1,8 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {normalizeConfig,readState,numberState,status,localModel} from '../src/config.js';
+test('defaults have zero connected entities or energy data',()=>{let c=normalizeConfig({});assert.equal(c.devices.length,0);assert.equal(c.energy.length,0);assert.equal(c.network.nodes.length,0);});
+test('device and network data are completely configurable',()=>{let c=normalizeConfig({rooms:[{id:'a',name:'Test',box:[0,0,2,2]}],devices:[{id:'thing',room:'a',entity:'switch.example',entities:['sensor.example','https://invalid.test'],point:[1,0,1]}],network:{nodes:[{id:'n',entity:'binary_sensor.test'},{id:'m'}],links:[['n','m'],['n','missing']]}});assert.deepEqual(c.devices[0].entities,['switch.example','sensor.example']);assert.deepEqual(c.devices[0].point,[1,0,1]);assert.equal(c.network.links.length,1);});
+test('local custom model only',()=>{assert.equal(localModel('/local/model.glb'),'/local/model.glb');for(const p of ['/local/../secret.glb','https://example.com/model.glb','//external.test/model.glb','javascript:alert(1)'])assert.equal(localModel(p),null);});
+test('unknown/unavailable never become false online or numeric 0',()=>{const h={states:{'sensor.a':{state:'unknown'},'sensor.b':{state:'unavailable'},'sensor.c':{state:'0'},'binary_sensor.x':{state:'off'}}};assert.equal(readState(h,'sensor.a'),null);assert.equal(numberState(h,'sensor.b'),null);assert.equal(numberState(h,'sensor.c'),0);assert.equal(status(h,'binary_sensor.x'),'bad');assert.equal(status(h,'missing'),'warn');});
+test('monitor-only copied into normalized config',()=>assert.equal(normalizeConfig({devices:[{monitor_only:true}]}).devices[0].monitor_only,true));

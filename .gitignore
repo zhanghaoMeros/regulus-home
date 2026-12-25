@@ -1,0 +1,9 @@
+node_modules/
+*.local.yaml
+*.local.yml
+*.local.json
+.env
+.env.*
+*.log
+coverage/
+.DS_Store
